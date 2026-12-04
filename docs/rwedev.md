@@ -33,7 +33,9 @@ Parked. The first version checked DESCRIPTION, required files, managed files, te
 
 ### 2.2 `use_rwe_standards()`
 
-To be defined.
+The writing counterpart of `check_rwe_standards()`: the check only reports what is missing, this puts it in place. "Install" means copying the files from [`templates/r-package/`](../templates/r-package) at the standards tag into the package (`managed/` files exactly, `starter/` files with `PACKAGE` filled in) and adding `Config/rwe/standards` to `DESCRIPTION`.
+
+To be defined: what happens when a file already exists (overwrite, skip, or add only the required lines).
 
 ### 2.3 `create_rwe_package()`
 
