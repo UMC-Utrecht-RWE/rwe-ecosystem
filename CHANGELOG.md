@@ -5,6 +5,10 @@ Versions follow semantic versioning; see docs/shared-workflows.md.
 
 ## [Unreleased]
 ### Added
+- Repository rulesets (GitHub settings, no file change): `main` changes only
+  through a pull request, and can't be force-pushed or deleted; fixed release
+  tags (`vX.Y.Z`) can't be moved or deleted; the moving major tags (`v1`, `v2`,
+  ...) can't be deleted and only repository admins can move them.
 - `working-directory` input on `r_cmd_check.yaml`, `code_quality.yaml` and
   `test_coverage.yaml`, for a package that is not at the repository root.
   Defaults to `.`, so existing `ci.yaml` files are unaffected (minor release).
