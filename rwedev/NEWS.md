@@ -1,5 +1,11 @@
 # rwedev 0.0.0.9000
 
+* New `rwe_local_ci()` runs the shared CI's checks on your machine before
+  you push: `air.toml` against the managed copy, Air formatting, lintr,
+  R CMD check and test coverage, with the package's own settings from its
+  `ci.yaml`. It finds Air on the PATH or in the VS Code, Positron or Cursor
+  extension, runs every check even after one fails, and changes nothing in
+  the package.
 * New `create_rwe_package()` creates a package that follows the RWE
   standards: the starter kit at the standards version, the package
   documentation file, testthat (edition 3) with a first test, the GNU GPL

@@ -34,6 +34,10 @@ ecosystem is and who decides what, see the [charter](ECOSYSTEM.md).
    lintr::lint_package()
    devtools::check()         # also runs the tests
    ```
+   Or, with [rwedev](rwedev) installed, run the same checks as CI in one go
+   (`air.toml`, Air, lintr, `R CMD check`, coverage against the package's
+   threshold): `rwedev::rwe_local_ci()`. It changes nothing in the package,
+   so run `devtools::document()` first.
 6. **Open a pull request** to `main`. Give it a descriptive title (never
    "update" or "some changes") and fill in the checklist in the template.
 7. **Wait for green checks and a review.** The shared checks run on every pull

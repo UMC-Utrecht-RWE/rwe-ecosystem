@@ -21,6 +21,7 @@ Status: **done**, **partial** (exists but needs work), **parked** (written, then
 | `check_rwe_standards(path)` | Report of pass / warn / fail / skip per check; `fail = TRUE` for CI | never           | **parked** |
 | `use_rwe_standards(path)`   | Install the RWE configuration files into an existing package        | yes             | **idea**   |
 | `create_rwe_package(path)`  | `usethis::create_package()` followed by `use_rwe_standards()`       | yes, new folder | **done**   |
+| `rwe_local_ci(path)`        | Runs the shared CI's checks locally, before a push                  | never           | **done**   |
 
 ### 2.1 `check_rwe_standards()`
 
@@ -48,6 +49,16 @@ Status: **done**. `create_rwe_package(path, fields, license, organisation, open)
 One function used by all of the above: downloads a template from `UMC-Utrecht-RWE/rwe-ecosystem` at the standards tag, caches it for the session, and fails with a clear message when offline.
 
 Status: **done** (internal). `rwe_kit(ref)` downloads the repository at `ref` (default: the standards version) as one archive of about 10 kB and returns the local `templates/r-package/` folder; `rwe_kit_files(ref)` lists each file with its place in a package and whether it is a starter or a managed file. Templates only reach this function once they are in a release: files merged to `main` but not yet tagged are not fetched.
+
+### 2.5 `rwe_local_ci()`
+
+Runs, on the developer's machine, the checks the shared CI runs on GitHub, with the same settings: `air.toml` identical to the managed copy at the standards version, `air format . --check`, `lintr::lint_package()`, `R CMD check` with CI's arguments (failing at the package's `error-on` level), and coverage against the package's `threshold`. The package's settings come from its `.github/workflows/ci.yaml`; without one, the shared workflows' defaults apply (85%, warnings). Every check runs even after one fails, and the result is one pass/fail/skip line per check. `steps` runs a subset, e.g. `steps = c("air_format", "lint")` for a quick check.
+
+Air is taken from the PATH or, failing that, from the VS Code, Positron or Cursor extension (the newest one), so most people need no extra install. Without Air, that check is skipped and says how to install it. lintr, rcmdcheck and covr are suggested packages: a check whose package is missing fails and names it.
+
+It writes nothing in the package (R CMD check and coverage work in temporary folders). It is one machine, not CI's four configurations, and it uses the locally installed Air and packages.
+
+Status: **done**.
 
 ## 3. Keeping packages up to date
 

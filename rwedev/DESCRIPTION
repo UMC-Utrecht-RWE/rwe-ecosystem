@@ -16,9 +16,13 @@ Imports:
     cli,
     gert,
     usethis,
-    utils
+    utils,
+    yaml
 Suggests:
+    covr,
     curl,
+    lintr,
+    rcmdcheck,
     testthat (>= 3.0.0),
     withr
 Config/testthat/edition: 3

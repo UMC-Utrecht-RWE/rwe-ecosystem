@@ -15,7 +15,8 @@ packages against the shared standards. Development use only: never list
 rwedev in the Imports of a domain package.
 
 `create_rwe_package()` starts a new package with everything the standards
-ask for, and `rwe_standards_version()` returns the version of the RWE
+ask for, `rwe_local_ci()` runs the shared CI's checks before you push, and
+`rwe_standards_version()` returns the version of the RWE
 standards rwedev implements. The planned tools and their status are in
 [docs/rwedev.md](https://github.com/UMC-Utrecht-RWE/rwe-ecosystem/blob/main/docs/rwedev.md).
 
@@ -34,6 +35,13 @@ rwedev::create_rwe_package(
   "~/repos/mypkg",
   fields = list(Title = "Tools for Something")
 )
+```
+
+Before you push, run the checks the shared CI will run (from the package’s
+folder):
+
+```r
+rwedev::rwe_local_ci()
 ```
 
 The version of the standards rwedev implements:

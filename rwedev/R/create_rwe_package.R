@@ -116,7 +116,11 @@ git_init_main <- function(path) {
 
 # Messages follow usethis: silent when `options(usethis.quiet = TRUE)`.
 say <- function(text, env = parent.frame()) {
-  if (!isTRUE(getOption("usethis.quiet"))) {
+  if (!is_quiet()) {
     cli::cli_bullets(text, .envir = env)
   }
+}
+
+is_quiet <- function() {
+  isTRUE(getOption("usethis.quiet"))
 }
