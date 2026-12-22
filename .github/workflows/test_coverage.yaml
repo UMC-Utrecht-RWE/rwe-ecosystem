@@ -60,6 +60,13 @@ jobs:
 
           # Get overall percentage
           pct <- covr::percent_coverage(cov)
+
+          # A new package may have no code to measure yet (NaN): pass
+          if (is.nan(pct)) {
+            cat("No code to measure yet: coverage passes until there is some.\n")
+            quit(status = 0)
+          }
+
           cat("========================================\n")
           cat(sprintf("Total Coverage: %.2f%%\n", pct))
           cat("========================================\n\n")

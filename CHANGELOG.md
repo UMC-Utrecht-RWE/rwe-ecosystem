@@ -3,8 +3,20 @@
 All notable changes to the shared workflows and templates are documented here.
 Versions follow semantic versioning; see docs/shared-workflows.md.
 
-## [Unreleased]
+## [2.1.0] - 2026-12-22
+
 ### Added
+- Repository rulesets (GitHub settings, no file change): `main` changes only
+  through a pull request, and can't be force-pushed or deleted; fixed release
+  tags (`vX.Y.Z`) can't be moved or deleted; the moving major tags (`v1`, `v2`,
+  ...) can't be deleted and only repository admins can move them.
+- `ECOSYSTEM.md`: the charter (purpose, the five layers of the pipeline and
+  their packages, scope, standards, roles, how decisions are made).
+- `docs/checks.md`: the rules the shared checks enforce, what a package can
+  change, and which standards no check enforces.
+- `CONTRIBUTING.md`: how to change and release a package, bring a package onto
+  the standards, and change this repository.
+- `README.md`: rewritten as the entry point, linking the above.
 - `working-directory` input on `r_cmd_check.yaml`, `code_quality.yaml` and
   `test_coverage.yaml`, for a package that is not at the repository root.
   Defaults to `.`, so existing `ci.yaml` files are unaffected (minor release).
@@ -30,6 +42,9 @@ Versions follow semantic versioning; see docs/shared-workflows.md.
   site) explains why and how to fill it in.
 
 ### Fixed
+- `test_coverage.yaml` crashed ("missing value where TRUE/FALSE needed") on a
+  package with no code to measure yet, such as a newly created one. It now
+  passes and says so.
 - `docs/shared-workflows.md` pointed to a non-existent `NEWS.md`; it now
   points to this `CHANGELOG.md`.
 
