@@ -11,6 +11,7 @@ common lives here, so they all work the same way.
 | start a new package | [`templates/r-package/`](templates/r-package/) and [CONTRIBUTING.md](CONTRIBUTING.md#bringing-a-package-onto-the-standards) |
 | see who maintains a package | [`catalogue/`](catalogue/) |
 | know why something was decided | [`decisions/`](decisions/) |
+| know which rules the shared checks enforce | [docs/checks.md](docs/checks.md) |
 | see what changed in the shared checks | [CHANGELOG.md](CHANGELOG.md) |
 
 ## What is here
@@ -18,8 +19,8 @@ common lives here, so they all work the same way.
 - **Shared checks** ([`.github/workflows/`](.github/workflows/)): the GitHub
   Actions every package runs on each pull request: `R CMD check` with the
   tests, lintr and [Air](https://posit-dev.github.io/air/) formatting, test
-  coverage, and the pkgdown website. A package calls them from one short
-  file:
+  coverage, and the pkgdown website ([what they enforce](docs/checks.md)). A
+  package calls them from one short file:
   ```yaml
   jobs:
     check:
@@ -32,8 +33,8 @@ common lives here, so they all work the same way.
   `.gitignore`, `ci.yaml`, `NEWS.md`, ...); `managed/` holds `air.toml`, which
   packages copy unchanged and the checks compare.
 - **rwedev** ([`rwedev/`](rwedev/)): an R package of development tools for
-  the ecosystem. It is at an early stage; see [docs/rwedev.md](docs/rwedev.md)
-  for what is planned. Development use only: never list it in a package's
+  the ecosystem: create a package, bring one up to the standards, run the
+  checks locally, prepare a release. See [docs/rwedev.md](docs/rwedev.md). Development use only: never list it in a package's
   `Imports`.
   ```r
   pak::pak("UMC-Utrecht-RWE/rwe-ecosystem/rwedev")

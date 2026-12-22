@@ -47,6 +47,8 @@ ecosystem is and who decides what, see the [charter](ECOSYSTEM.md).
 
 ### When a check fails
 
+The rules each check enforces are listed in [docs/checks.md](docs/checks.md).
+
 | Check | Usually means | Fix |
 | --- | --- | --- |
 | `check` | an error or warning in `R CMD check`, or a failing test | run `devtools::check()` and read the first problem it reports |

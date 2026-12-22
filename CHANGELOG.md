@@ -14,6 +14,8 @@ anything.
   ...) can't be deleted and only repository admins can move them.
 - `ECOSYSTEM.md`: the charter (purpose, the five layers of the pipeline and
   their packages, scope, standards, roles, how decisions are made).
+- `docs/checks.md`: the rules the shared checks enforce, what a package can
+  change, and which standards no check enforces.
 - `CONTRIBUTING.md`: how to change and release a package, bring a package onto
   the standards, and change this repository.
 - `README.md`: rewritten as the entry point, linking the above.
