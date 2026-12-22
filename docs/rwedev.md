@@ -45,6 +45,8 @@ Thin wrapper, so new and existing packages get their files the same way. Fills `
 
 One function used by all of the above: downloads a template from `UMC-Utrecht-RWE/rwe-ecosystem` at the standards tag, caches it for the session, and fails with a clear message when offline.
 
+Status: **done** (internal). `rwe_kit(ref)` downloads the repository at `ref` (default: the standards version) as one archive of about 10 kB and returns the local `templates/r-package/` folder; `rwe_kit_files(ref)` lists each file with its place in a package and whether it is a starter or a managed file. Templates only reach this function once they are in a release: files merged to `main` but not yet tagged are not fetched.
+
 ## 3. Keeping packages up to date
 
 | Idea                          | What it does                                                                                                                        | Status   |

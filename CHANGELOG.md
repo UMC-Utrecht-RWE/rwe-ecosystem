@@ -4,6 +4,9 @@ All notable changes to the shared workflows and templates are documented here.
 Versions follow semantic versioning; see docs/shared-workflows.md.
 
 ## [Unreleased]
+To be released as `2.1.0` (minor): packages on `@v2` don't have to change
+anything.
+
 ### Added
 - Repository rulesets (GitHub settings, no file change): `main` changes only
   through a pull request, and can't be force-pushed or deleted; fixed release
