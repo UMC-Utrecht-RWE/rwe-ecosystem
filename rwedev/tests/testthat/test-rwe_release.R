@@ -37,8 +37,12 @@ local_rel_pkg <- function(
 }
 
 # Makes `path` a git repository with one commit and the given tags.
+# The tagger of an annotated tag comes from git config, which CI runners
+# don't have, so the repository gets its own user.
 local_git_tags <- function(path, tags = character()) {
   gert::git_init(path)
+  gert::git_config_set("user.name", "A", repo = path)
+  gert::git_config_set("user.email", "a@example.com", repo = path)
   gert::git_add(".", repo = path)
   gert::git_commit(
     "first",
