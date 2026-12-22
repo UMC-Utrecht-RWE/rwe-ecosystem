@@ -17,7 +17,8 @@ rwedev in the Imports of a domain package.
 `create_rwe_package()` starts a new package with everything the standards
 ask for, `use_rwe_standards()` brings an existing one up to them,
 `rwe_local_ci()` runs the shared CI's checks before you push,
-`use_rwe_conventions()` gives AI coding tools the team's norms, and
+`use_rwe_conventions()` gives AI coding tools the team's norms,
+`rwe_release()` prepares a release, and
 `rwe_standards_version()` returns the version of the RWE
 standards rwedev implements. The planned tools and their status are in
 [docs/rwedev.md](https://github.com/UMC-Utrecht-RWE/rwe-ecosystem/blob/main/docs/rwedev.md).
@@ -59,6 +60,14 @@ documentation repository; the copy is never committed):
 
 ```r
 rwedev::use_rwe_conventions()
+```
+
+Prepare a release (see what would happen, then do it; it never tags or
+pushes):
+
+```r
+rwedev::rwe_release("minor")
+rwedev::rwe_release("minor", dry_run = FALSE)
 ```
 
 The version of the standards rwedev implements:

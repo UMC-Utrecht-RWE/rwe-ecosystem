@@ -1,5 +1,10 @@
 # rwedev 0.0.0.9000
 
+* New `rwe_release()` prepares a package release: it checks that NEWS.md has
+  entries and the version isn't tagged yet, runs `rwe_local_ci()`, sets the
+  version in DESCRIPTION and NEWS.md (dropping empty sections), and prints
+  the tag and GitHub release steps. It never commits, tags or pushes, and is
+  a dry run unless `dry_run = FALSE`.
 * New `use_rwe_conventions()` gives AI coding tools the team's norms: it
   writes the summary of the norms (from a private repository, read with
   your GitHub login) into `AGENTS.md`, adds a `CLAUDE.md` pointing to it if

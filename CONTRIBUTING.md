@@ -60,6 +60,12 @@ ecosystem is and who decides what, see the [charter](ECOSYSTEM.md).
 
 The package owner releases.
 
+With [rwedev](rwedev), `rwedev::rwe_release("minor")` shows what steps 2 and
+3 would do, and `rwedev::rwe_release("minor", dry_run = FALSE)` does them
+after running the CI checks locally. It refuses a version that is already
+tagged or a `NEWS.md` without entries, and prints steps 4 and 5 with the
+exact tag. It never commits, tags or pushes. By hand:
+
 1. Make sure `main` is green.
 2. Choose the new version with [semantic versioning](https://semver.org):
    - **patch** (`1.2.3` → `1.2.4`): bug fixes only;

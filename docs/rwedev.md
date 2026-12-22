@@ -23,6 +23,7 @@ Status: **done**, **partial** (exists but needs work), **parked** (written, then
 | `create_rwe_package(path)`  | `usethis::create_package()` followed by `use_rwe_standards()`       | yes, new folder | **done**   |
 | `rwe_local_ci(path)`        | Runs the shared CI's checks locally, before a push                  | never           | **done**   |
 | `use_rwe_conventions(path)` | Gives AI coding tools the team's norms (local, never committed)     | local files     | **done**   |
+| `rwe_release(which, path)`  | Prepares a release: version, NEWS.md, checks, then the tag steps    | yes             | **done**   |
 
 ### 2.1 `check_rwe_standards()`
 
@@ -78,6 +79,14 @@ Writes the team's summary of the coding norms into `AGENTS.md`, the instructions
 The text must never reach a public repository, so rwedev hides `AGENTS.md` (and a `CLAUDE.md` it created) from git through the clone's `.git/info/exclude`, which changes no shared file, and refuses to run if `AGENTS.md` is already committed. In a package it also lists both files in `.Rbuildignore`. An `AGENTS.md` rwedev didn't write is never changed; an existing `CLAUDE.md` is never changed either (rwedev says to add `@AGENTS.md` to it).
 
 The summary covers packages and study projects. A package gets it without the section on the study folder structure; a study gets all of it. If that section can't be found (the page changed), rwedev installs the whole page and says so. Running it again updates the copy.
+
+Status: **done**.
+
+### 2.7 `rwe_release()`
+
+Prepares a package release as [CONTRIBUTING.md](../CONTRIBUTING.md) describes it. `rwe_release("patch" | "minor" | "major")` checks that `NEWS.md` has entries under `# <package> (development version)` and that the new version isn't tagged yet (locally or on GitHub), reports tags above it, runs `rwe_local_ci()`, then sets `Version:` in DESCRIPTION and renames the NEWS.md heading to the version, dropping its empty sections. It prints the rest: the pull request, the `vX.Y.Z` tag on `main`, the GitHub release (`usethis::use_github_release()`) and the next development block. It never commits, tags or pushes.
+
+By default it is a dry run that changes nothing and skips the checks. When DESCRIPTION and the top NEWS.md heading already name the same untagged version, the release counts as prepared: `rwe_release()` without `which` checks it and prints the remaining steps. When they disagree, it stops, which catches a DESCRIPTION that doesn't match the release. New versions are always `X.Y.Z` (a development part such as `.9000` is dropped; `1.5` becomes `1.5.1` for a patch).
 
 Status: **done**.
 
