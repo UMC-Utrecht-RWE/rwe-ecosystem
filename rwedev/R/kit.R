@@ -75,9 +75,45 @@ rwe_kit_files <- function(ref = rwe_standards_version()) {
     )
   })
   files <- do.call(rbind, rows)
-  files <- files[order(files$file), , drop = FALSE]
+  # Byte order, so the result is the same in every locale
+  files <- files[order(files$file, method = "radix"), , drop = FALSE]
   rownames(files) <- NULL
   files
+}
+
+#' Copy the starter kit into a package
+#'
+#' Writes each kit file the package doesn't have yet. In starter files the
+#' placeholder `PACKAGE` becomes the package name; managed files are copied
+#' byte for byte, since CI compares them with the kit. Files that already
+#' exist are left alone.
+#'
+#' @param path The package's folder.
+#' @param package The package name.
+#' @inheritParams rwe_kit
+#' @return The rows of `rwe_kit_files()` (`file`, `kind`) and `written`:
+#'   `TRUE` for each file written, `FALSE` for each that already existed.
+#' @noRd
+copy_kit_files <- function(path, package, ref = rwe_standards_version()) {
+  files <- rwe_kit_files(ref)
+  target <- file.path(path, files$file)
+  files$written <- !file.exists(target)
+  for (i in which(files$written)) {
+    dir.create(dirname(target[i]), recursive = TRUE, showWarnings = FALSE)
+    file.copy(files$path[i], target[i])
+    if (files$kind[i] == "starter") {
+      fill_placeholder(target[i], package)
+    }
+  }
+  files[c("file", "kind", "written")]
+}
+
+fill_placeholder <- function(file, package) {
+  text <- readChar(file, file.size(file), useBytes = TRUE)
+  if (grepl("PACKAGE", text, fixed = TRUE)) {
+    text <- gsub("PACKAGE", package, text, fixed = TRUE, useBytes = TRUE)
+    writeChar(text, file, eos = NULL, useBytes = TRUE)
+  }
 }
 
 # A separate function so tests can replace the download.

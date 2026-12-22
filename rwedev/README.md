@@ -7,9 +7,9 @@ Development tools for the RWE package ecosystem: create, update and
 check packages against the shared standards. Development use only: never
 list rwedev in the Imports of a domain package.
 
-This first version is the package skeleton. Its only function,
-`rwe_standards_version()`, returns the version of the RWE standards it
-implements. The planned tools and their status are in
+`create_rwe_package()` starts a new package with everything the standards
+ask for, and `rwe_standards_version()` returns the version of the RWE
+standards rwedev implements. The planned tools and their status are in
 [docs/rwedev.md](https://github.com/UMC-Utrecht-RWE/rwe-ecosystem/blob/main/docs/rwedev.md).
 
 ## Installation
@@ -19,6 +19,17 @@ pak::pak("UMC-Utrecht-RWE/rwe-ecosystem/rwedev")
 ```
 
 ## Usage
+
+Start a new package (it doesn’t commit or create anything on GitHub):
+
+``` r
+rwedev::create_rwe_package(
+  "~/repos/mypkg",
+  fields = list(Title = "Tools for Something")
+)
+```
+
+The version of the standards rwedev implements:
 
 ``` r
 rwedev::rwe_standards_version()

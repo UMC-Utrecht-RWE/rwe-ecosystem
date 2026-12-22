@@ -1,6 +1,7 @@
 # pkgdown site settings: https://pkgdown.r-lib.org/articles/pkgdown.html
-# Replace PACKAGE with the repository name, and add the same URL to the
-# `URL:` field in DESCRIPTION. CI builds the site and deploys it to gh-pages.
+# The site's address. PACKAGE is the repository name; keep the same address
+# in the `URL:` field of DESCRIPTION. CI builds the site and deploys it to
+# gh-pages.
 url: https://umc-utrecht-rwe.github.io/PACKAGE/
 
 template:

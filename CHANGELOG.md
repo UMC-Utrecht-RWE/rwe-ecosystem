@@ -42,6 +42,9 @@ anything.
   site) explains why and how to fill it in.
 
 ### Fixed
+- `test_coverage.yaml` crashed ("missing value where TRUE/FALSE needed") on a
+  package with no code to measure yet, such as a newly created one. It now
+  passes and says so.
 - `docs/shared-workflows.md` pointed to a non-existent `NEWS.md`; it now
   points to this `CHANGELOG.md`.
 

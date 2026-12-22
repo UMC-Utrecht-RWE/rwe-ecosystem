@@ -13,6 +13,9 @@ BugReports: https://github.com/UMC-Utrecht-RWE/rwe-ecosystem/issues
 Depends:
     R (>= 4.1)
 Imports:
+    cli,
+    gert,
+    usethis,
     utils
 Suggests:
     curl,

@@ -20,7 +20,7 @@ Status: **done**, **partial** (exists but needs work), **parked** (written, then
 | --------------------------- | ------------------------------------------------------------------- | --------------- | ---------- |
 | `check_rwe_standards(path)` | Report of pass / warn / fail / skip per check; `fail = TRUE` for CI | never           | **parked** |
 | `use_rwe_standards(path)`   | Install the RWE configuration files into an existing package        | yes             | **idea**   |
-| `create_rwe_package(path)`  | `usethis::create_package()` followed by `use_rwe_standards()`       | yes, new folder | **idea**   |
+| `create_rwe_package(path)`  | `usethis::create_package()` followed by `use_rwe_standards()`       | yes, new folder | **done**   |
 
 ### 2.1 `check_rwe_standards()`
 
@@ -40,6 +40,8 @@ To be defined: what happens when a file already exists (overwrite, skip, or add 
 ### 2.3 `create_rwe_package()`
 
 Thin wrapper, so new and existing packages get their files the same way. Fills `PACKAGE` in the starter files and sets `Authors@R` with one `cre`.
+
+Status: **done**. `create_rwe_package(path, fields, license, organisation, open)` runs `usethis::create_package()`, then adds the starter kit at the standards version (with `PACKAGE` filled in), the package documentation file, testthat edition 3 with a first test that the package loads, the GNU GPL version 3 licence (`license = "none"` to choose later; the licence is not enforced), `Config/rwe/standards`, `URL` and `BugReports`, and a local git repository on branch `main`. It commits nothing and creates nothing on GitHub; it ends by listing the next steps (fill in Title, Description and `Authors@R`; first commit; `usethis::use_github()`). A package it creates passes every check of the shared CI on its first push. It writes the kit files through the same internal function that `use_rwe_standards()` will use, so new and existing packages get their files the same way. It does not wait for `use_rwe_standards()`: a new folder has no existing files to decide about.
 
 ### 2.4 Template fetcher (internal)
 

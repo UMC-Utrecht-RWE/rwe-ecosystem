@@ -1,5 +1,12 @@
 # rwedev 0.0.0.9000
 
+* New `create_rwe_package()` creates a package that follows the RWE
+  standards: the starter kit at the standards version, the package
+  documentation file, testthat (edition 3) with a first test, the GNU GPL
+  version 3 licence (or none, with `license = "none"`), the standards version
+  and GitHub addresses in DESCRIPTION, and a local git repository on branch
+  `main`. It commits nothing and creates nothing on GitHub. The new package
+  passes the shared CI checks on its first push.
 * Internal template fetcher: `rwe_kit()` downloads rwe-ecosystem's
   `templates/r-package/` folder at the standards tag (one download per R
   session, with a clear error when offline or when the tag doesn't exist),
