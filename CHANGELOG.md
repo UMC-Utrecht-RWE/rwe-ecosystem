@@ -3,9 +3,7 @@
 All notable changes to the shared workflows and templates are documented here.
 Versions follow semantic versioning; see docs/shared-workflows.md.
 
-## [Unreleased]
-To be released as `2.1.0` (minor): packages on `@v2` don't have to change
-anything.
+## [2.1.0] - 2026-12-22
 
 ### Added
 - Repository rulesets (GitHub settings, no file change): `main` changes only
