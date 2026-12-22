@@ -1,4 +1,4 @@
-# rwedev 0.0.0.9000
+# rwedev 0.1.0
 
 * New `rwe_release()` prepares a package release: it checks that NEWS.md has
   entries and the version isn't tagged yet, runs `rwe_local_ci()`, sets the
