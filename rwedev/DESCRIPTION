@@ -14,7 +14,10 @@ Depends:
     R (>= 4.1)
 Imports:
     cli,
+    desc,
     gert,
+    gh,
+    jsonlite,
     usethis,
     utils,
     yaml

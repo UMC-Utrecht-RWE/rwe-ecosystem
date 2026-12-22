@@ -14,6 +14,9 @@
 #'   GitHub addresses (`URL`, `BugReports`);
 #' - a local git repository on branch `main`.
 #'
+#' The kit files and `Config/rwe/standards` are written by the same code as
+#' [use_rwe_standards()] uses for an existing package.
+#'
 #' Nothing is committed and nothing goes to GitHub: review the files, then
 #' make the first commit yourself.
 #'
@@ -58,17 +61,18 @@ create_rwe_package <- function(
   site <- sprintf("https://%s.github.io/%s/", tolower(organisation), package)
   defaults <- list(
     URL = paste(repo, site, sep = ", "),
-    BugReports = paste0(repo, "/issues"),
-    "Config/rwe/standards" = rwe_standards_version()
+    BugReports = paste0(repo, "/issues")
   )
   fields <- utils::modifyList(defaults, fields)
   usethis::create_package(path, fields, rstudio = FALSE, open = FALSE)
   usethis::local_project(path, setwd = FALSE)
 
-  copied <- copy_kit_files(path, package)
-  for (file in copied$file[copied$written]) {
-    say(c(v = "Writing {.path {file}}."))
-  }
+  # The kit files and the standards field, written the way
+  # use_rwe_standards() writes them in an existing package. Its notes
+  # (licence, authors) are about usethis's placeholders, so they're left out.
+  plan <- plan_rwe_standards(path)
+  plan <- Filter(is_change, plan)
+  run_plan(path, plan, dry_run = FALSE)
   usethis::use_package_doc(open = FALSE)
   usethis::use_testthat(3)
   write_smoke_test(path, package)
@@ -81,6 +85,9 @@ create_rwe_package <- function(
     "Next:",
     "*" = "Fill in {.field Title}, {.field Description} and
       {.field Authors@R} (one person with role {.val cre}) in DESCRIPTION.",
+    "*" = "Give AI coding tools the RWE norms:
+      {.code rwedev::use_rwe_conventions()} (needs access to
+      UMC-Documentation).",
     "*" = "Review the files and make the first commit.",
     "*" = "Create the repository on GitHub:
       {.code usethis::use_github(organisation = \"{organisation}\")}."

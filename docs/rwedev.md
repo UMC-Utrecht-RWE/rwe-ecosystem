@@ -19,9 +19,10 @@ Status: **done**, **partial** (exists but needs work), **parked** (written, then
 | Function                    | What it does                                                        | Writes?         | Status     |
 | --------------------------- | ------------------------------------------------------------------- | --------------- | ---------- |
 | `check_rwe_standards(path)` | Report of pass / warn / fail / skip per check; `fail = TRUE` for CI | never           | **parked** |
-| `use_rwe_standards(path)`   | Install the RWE configuration files into an existing package        | yes             | **idea**   |
+| `use_rwe_standards(path)`   | Install the RWE configuration files into an existing package        | yes             | **done**   |
 | `create_rwe_package(path)`  | `usethis::create_package()` followed by `use_rwe_standards()`       | yes, new folder | **done**   |
 | `rwe_local_ci(path)`        | Runs the shared CI's checks locally, before a push                  | never           | **done**   |
+| `use_rwe_conventions(path)` | Gives AI coding tools the team's norms (local, never committed)     | local files     | **done**   |
 
 ### 2.1 `check_rwe_standards()`
 
@@ -36,7 +37,17 @@ Parked. The first version checked DESCRIPTION, required files, managed files, te
 
 The writing counterpart of `check_rwe_standards()`: the check only reports what is missing, this puts it in place.
 
-To be defined: what happens when a file already exists (overwrite, skip, or add only the required lines).
+Status: **done**. `use_rwe_standards(path, dry_run = TRUE)` compares the package with the starter kit at the standards version and reports one line per change; nothing is written until `dry_run = FALSE`. When a file already exists:
+
+| File in the package                          | What happens                                                      |
+| -------------------------------------------- | ----------------------------------------------------------------- |
+| missing                                      | added from the kit (`PACKAGE` filled in)                          |
+| managed (`air.toml`), different              | replaced: CI fails on any difference                              |
+| `.Rbuildignore`, `.gitignore`                | the kit's missing lines are added at the end, under a comment; the package's own lines stay. `^.github$` and `^\.github$` count as the same line |
+| any other starter file, different            | kept and listed, to compare by hand (packages adapt `ci.yaml`, `NEWS.md`, `_pkgdown.yml`) |
+| DESCRIPTION                                  | `Config/rwe/standards` added if missing. Another version (e.g. `v1`) is reported, not changed: that is a migration. `Authors@R` (one `cre`) and the licence are reported, never changed |
+
+Running it twice changes nothing the second time. `create_rwe_package()` writes its kit files through the same code.
 
 ### 2.3 `create_rwe_package()`
 
@@ -57,6 +68,16 @@ Runs, on the developer's machine, the checks the shared CI runs on GitHub, with 
 Air is taken from the PATH or, failing that, from the VS Code, Positron or Cursor extension (the newest one), so most people need no extra install. Without Air, that check is skipped and says how to install it. lintr, rcmdcheck and covr are suggested packages: a check whose package is missing fails and names it.
 
 It writes nothing in the package (R CMD check and coverage work in temporary folders). It is one machine, not CI's four configurations, and it uses the locally installed Air and packages.
+
+Status: **done**.
+
+### 2.6 `use_rwe_conventions()`
+
+Writes the team's summary of the coding norms into `AGENTS.md`, the instructions file most AI coding tools read, and creates a `CLAUDE.md` holding `@AGENTS.md` for Claude Code if there is none. The summary lives in a private documentation repository and is read with the developer's own GitHub login; without access, nothing is written and rwedev says so.
+
+The text must never reach a public repository, so rwedev hides `AGENTS.md` (and a `CLAUDE.md` it created) from git through the clone's `.git/info/exclude`, which changes no shared file, and refuses to run if `AGENTS.md` is already committed. In a package it also lists both files in `.Rbuildignore`. An `AGENTS.md` rwedev didn't write is never changed; an existing `CLAUDE.md` is never changed either (rwedev says to add `@AGENTS.md` to it).
+
+The summary covers packages and study projects. A package gets it without the section on the study folder structure; a study gets all of it. If that section can't be found (the page changed), rwedev installs the whole page and says so. Running it again updates the copy.
 
 Status: **done**.
 

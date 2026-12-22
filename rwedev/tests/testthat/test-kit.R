@@ -66,9 +66,16 @@ test_that("rwe_kit_files() lists starter and managed files, hidden ones too", {
 
   expect_identical(
     files$file,
-    c(".github/workflows/ci.yaml", ".lintr", "NEWS.md", "air.toml")
+    c(
+      ".Rbuildignore",
+      ".github/workflows/ci.yaml",
+      ".gitignore",
+      ".lintr",
+      "NEWS.md",
+      "air.toml"
+    )
   )
-  expect_identical(files$kind, c("starter", "starter", "starter", "managed"))
+  expect_identical(files$kind, c(rep("starter", 5), "managed"))
   expect_true(all(file.exists(files$path)))
 })
 
@@ -86,32 +93,16 @@ test_that("the real kit downloads from GitHub", {
   expect_true(".github/workflows/ci.yaml" %in% files$file)
 })
 
-test_that("copy_kit_files() fills in the package name and keeps existing files", {
-  local_fake_download(local_fake_kit_tarball())
-  path <- withr::local_tempdir()
-  writeLines("mine", file.path(path, ".lintr"))
+test_that("kit_text() fills in the package name in starter files only", {
+  file <- withr::local_tempfile()
+  writeLines("# PACKAGE (development version)", file)
 
-  copied <- copy_kit_files(path, "mypkg")
-
-  expect_identical(copied$written, c(TRUE, FALSE, TRUE, TRUE))
-  expect_identical(readLines(file.path(path, ".lintr")), "mine")
   expect_identical(
-    readLines(file.path(path, "NEWS.md")),
-    c("<!-- Notes -->", "# mypkg (development version)")
+    kit_text(file, "starter", "mypkg"),
+    "# mypkg (development version)\n"
   )
-  expect_true(file.exists(file.path(path, ".github", "workflows", "ci.yaml")))
-})
-
-test_that("copy_kit_files() copies managed files byte for byte", {
-  local_fake_download(local_fake_kit_tarball())
-  path <- withr::local_tempdir()
-
-  copy_kit_files(path, "PACKAGE_is_not_replaced_here")
-
-  kit <- rwe_kit_files()
-  air <- kit$path[kit$file == "air.toml"]
   expect_identical(
-    readBin(file.path(path, "air.toml"), "raw", 1e4),
-    readBin(air, "raw", 1e4)
+    kit_text(file, "managed", "mypkg"),
+    "# PACKAGE (development version)\n"
   )
 })

@@ -86,6 +86,15 @@ The package owner releases.
 For a new package, or one that doesn't use the shared checks yet. Work in a
 pull request.
 
+With [rwedev](rwedev), a new package starts with all of this in place:
+`rwedev::create_rwe_package("path/to/pkg")`. For an existing package,
+`rwedev::use_rwe_standards()` shows what steps 1 to 3 would change, and
+`rwedev::use_rwe_standards(dry_run = FALSE)` does it: it adds missing files,
+replaces a different `air.toml`, adds only the missing lines to
+`.Rbuildignore` and `.gitignore`, and sets `Config/rwe/standards`. Files the
+package has adapted (such as `ci.yaml` or `NEWS.md`) are kept and listed for
+you to compare. Then continue from step 4. By hand:
+
 1. **Copy the starter files** from
    [`templates/r-package/starter/`](templates/r-package/starter/), including the
    hidden ones (`.lintr`, `.gitignore`, `.Rbuildignore`, `.covrignore`,

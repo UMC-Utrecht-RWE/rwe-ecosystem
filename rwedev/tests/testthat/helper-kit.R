@@ -15,6 +15,14 @@ local_fake_kit_tarball <- function(templates = TRUE, env = parent.frame()) {
     dir.create(file.path(kit, "managed"), recursive = TRUE)
     writeLines("linters: NULL", file.path(kit, "starter", ".lintr"))
     writeLines(
+      c("^\\.github$", "^air\\.toml$"),
+      file.path(kit, "starter", ".Rbuildignore")
+    )
+    writeLines(
+      c("# R session files", ".Rhistory", "", ".Renviron"),
+      file.path(kit, "starter", ".gitignore")
+    )
+    writeLines(
       c("<!-- Notes -->", "# PACKAGE (development version)"),
       file.path(kit, "starter", "NEWS.md")
     )

@@ -1,5 +1,18 @@
 # rwedev 0.0.0.9000
 
+* New `use_rwe_conventions()` gives AI coding tools the team's norms: it
+  writes the summary of the norms (from a private repository, read with
+  your GitHub login) into `AGENTS.md`, adds a `CLAUDE.md` pointing to it if
+  there is none, and hides both from git in `.git/info/exclude`, so the
+  private text is never committed. Packages get the summary without the
+  study folder section.
+* New `use_rwe_standards()` brings an existing package up to the RWE
+  standards. By default it only reports what it would change; with
+  `dry_run = FALSE` it adds missing kit files, replaces a different
+  `air.toml`, adds only the missing lines to `.Rbuildignore` and
+  `.gitignore`, and sets `Config/rwe/standards`. Starter files the package
+  has adapted are kept and listed; authors and licence are reported, never
+  changed. `create_rwe_package()` now writes its files through it.
 * New `rwe_local_ci()` runs the shared CI's checks on your machine before
   you push: `air.toml` against the managed copy, Air formatting, lintr,
   R CMD check and test coverage, with the package's own settings from its

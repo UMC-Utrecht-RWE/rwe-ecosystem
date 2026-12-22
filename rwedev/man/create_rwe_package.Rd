@@ -50,6 +50,9 @@ GitHub addresses (\code{URL}, \code{BugReports});
 \item a local git repository on branch \code{main}.
 }
 
+The kit files and \code{Config/rwe/standards} are written by the same code as
+\code{\link[=use_rwe_standards]{use_rwe_standards()}} uses for an existing package.
+
 Nothing is committed and nothing goes to GitHub: review the files, then
 make the first commit yourself.
 }
