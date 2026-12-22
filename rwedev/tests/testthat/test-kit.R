@@ -95,7 +95,9 @@ test_that("the real kit downloads from GitHub", {
 
 test_that("kit_text() fills in the package name in starter files only", {
   file <- withr::local_tempfile()
-  writeLines("# PACKAGE (development version)", file)
+  # writeBin, not writeLines: on Windows writeLines ends lines with \r\n,
+  # and kit_text() keeps the bytes as they are.
+  writeBin(charToRaw("# PACKAGE (development version)\n"), file)
 
   expect_identical(
     kit_text(file, "starter", "mypkg"),
